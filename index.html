@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarLinker</title>
+  <style>
+:root {
+  --bg: #eef6ff;
+  --surface: #ffffff;
+  --surface-alt: #dbeafe;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: #bfdbfe;
+  --border: #93c5fd;
+  --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body {
+  padding: 24px 0;
+}
+
+header,
+main,
+footer {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+header {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+header p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #dbeafe;
+  color: var(--text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+main {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 24px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1.75rem;
+}
+
+section p {
+  margin: 1rem 0;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+section > div,
+section > article,
+form {
+  margin-top: 18px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+}
+
+.hero-description {
+  margin: 0 0 24px;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  background: var(--accent-soft);
+}
+
+.hero-card {
+  background: #eff6ff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.hero-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.hero-card ul {
+  padding-left: 20px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-card li {
+  margin-bottom: 10px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.feature-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.stat-card span {
+  color: var(--muted);
+}
+
+article {
+  padding: 22px;
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #e0f2fe;
+}
+
+article h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+article p {
+  margin: 0.55rem 0;
+  color: var(--muted);
+}
+
+footer {
+  padding: 18px 32px;
+  color: #475569;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+button {
+  width: fit-content;
+  padding: 12px 26px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: #1d4ed8;
+  outline: none;
+}
+
+section > div p a,
+section > p a {
+  display: inline-block;
+  margin-right: 14px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+section > div p a:hover,
+section > p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 18px 0;
+  }
+
+  header,
+  main,
+  footer {
+    width: calc(100% - 32px);
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BarLinker</h1>
+    <p>A barangay issue reporting and community update portal.</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="report.html">Report Issue</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+    
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="hero-eyebrow">Barangay service made simple</p>
+        <h2 class="hero-title">Report issues, check progress, and stay connected with your neighborhood.</h2>
+        <p class="hero-description">BarLinker helps residents send reports, monitor response status, and receive community announcements in one polished portal.</p>
+        <div class="hero-actions">
+          <a class="button" href="report.html">Report Issue</a>
+          <a class="button button-secondary" href="dashboard.html">View Dashboard</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <strong>Quick access</strong>
+        <ul>
+          <li>Submit reports with photos and descriptions</li>
+          <li>Track issue status from pending to resolved</li>
+          <li>Receive announcements from barangay officials</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>What you can do</h2>
+      <p>Everything residents need to keep the community safe and informed.</p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Easy reporting</h3>
+          <p>Send a clear issue report with supporting details and images so the barangay team can respond quickly.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Status updates</h3>
+          <p>Monitor each submitted issue, see progress, and know when it has been resolved.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Community alerts</h3>
+          <p>Stay informed about cleanup drives, water notices, and local barangay meetings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Community impact</h2>
+      <p>BarLinker gives your barangay a modern way to collaborate and solve neighborhood concerns.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <strong>128</strong>
+          <span>Reports filed</span>
+        </div>
+        <div class="stat-card">
+          <strong>86%</strong>
+          <span>Issues resolved</span>
+        </div>
+        <div class="stat-card">
+          <strong>5</strong>
+          <span>Announcements this month</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BarLinker &copy; 2026</p>
+  </footer>
+</body>
+</html>

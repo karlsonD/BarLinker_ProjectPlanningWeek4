@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | BarLinker</title>
+  <style>
+:root {
+  --bg: #eef6ff;
+  --surface: #ffffff;
+  --surface-alt: #dbeafe;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: #bfdbfe;
+  --border: #93c5fd;
+  --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body {
+  padding: 24px 0;
+}
+
+header,
+main,
+footer {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+header {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+header p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #dbeafe;
+  color: var(--text);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+main {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 24px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1.75rem;
+}
+
+section p {
+  margin: 1rem 0;
+  color: var(--muted);
+  max-width: 780px;
+}
+
+section > div,
+section > article,
+form {
+  margin-top: 18px;
+}
+
+article {
+  padding: 22px;
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #e0f2fe;
+}
+
+article h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+article p {
+  margin: 0.55rem 0;
+  color: var(--muted);
+}
+
+footer {
+  padding: 18px 32px;
+  color: #475569;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+button {
+  width: fit-content;
+  padding: 12px 26px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: #1d4ed8;
+  outline: none;
+}
+
+section > div p a,
+section > p a {
+  display: inline-block;
+  margin-right: 14px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+section > div p a:hover,
+section > p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 18px 0;
+  }
+
+  header,
+  main,
+  footer {
+    width: calc(100% - 32px);
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BarLinker</h1>
+    <p>Overview of recent barangay reports and progress updates.</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="report.html">Report Issue</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Issue Dashboard</h2>
+      <p>Current reports from the barangay with status indicators and priority notes.</p>
+      <article>
+        <h3>Garbage not collected</h3>
+        <p>Status: Pending</p>
+        <p>The eastern perimeter of Barangay San Isidro still has accumulated waste after the regular pickup was missed on Tuesday.</p>
+      </article>
+      <article>
+        <h3>Broken streetlight</h3>
+        <p>Status: In Progress</p>
+        <p>Streetlight at the intersection of Mabini and Rizal is being assessed by the maintenance team and repairs are scheduled for tomorrow.</p>
+      </article>
+      <article>
+        <h3>Flooded road</h3>
+        <p>Status: Resolved</p>
+        <p>Water from last weekend's heavy rain has been drained and the road has been cleared for safe passage.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>BarLinker &copy; 2026</p>
+  </footer>
+</body>
+</html>
